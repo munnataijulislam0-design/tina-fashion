@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#065f46" />
+  <title>Tina Fashion | টিনা ফ্যাশন</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f3f4f6; color: #111827; padding-bottom: 84px; }
+    header { background: linear-gradient(135deg, #065f46, #064e3b); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; }
+    header h1 { font-size: 20px; font-weight: 700; }
+    header p { font-size: 12px; opacity: 0.92; }
+    .hdr-btn { background: rgba(255,255,255,0.2); color: #fff; border: none; padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .wrap { max-width: 600px; margin: 0 auto; padding: 12px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 12px; }
+    .thumb { height: 88px; border-radius: 10px; background: #ecfdf5; display: flex; align-items: center; justify-content: center; font-size: 38px; margin-bottom: 8px; }
+    .tag { font-size: 11px; font-weight: 700; color: #065f46; background: #d1fae5; display: inline-block; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px; }
+    .title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .price { font-size: 16px; font-weight: 800; color: #065f46; margin-bottom: 8px; }
+    .sizes { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+    .sz { border: 1px solid #d1d5db; background: #f9fafb; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .sz.on { background: #065f46; color: #fff; border-color: #065f46; }
+    .btn { width: 100%; background: #065f46; color: #fff; border: none; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .box { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .box h2 { font-size: 16px; color: #064e3b; margin-bottom: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #fff; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .summary { background: #ecfdf5; border: 1px dashed #065f46; border-radius: 10px; padding: 12px; margin: 10px 0; }
+    .sum-line { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+    .sum-cod { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; color: #064e3b; border-top: 1px solid #a7f3d0; padding-top: 6px; margin-top: 4px; }
+    .slip { border: 2px solid #000; border-radius: 10px; padding: 12px; background: #fff; margin-top: 12px; display: none; }
+    .slip.show { display: block; }
+    .cod-box { border: 2px solid #000; background: #f3f4f6; text-align: center; padding: 8px; font-size: 18px; font-weight: 800; margin-top: 8px; }
+    .order-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .badge-c { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .small-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid #d1d5db; background: #f9fafb; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .small-btn.g { background: #065f46; color: #fff; border-color: #065f46; }
+    nav.bnav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 0 8px; z-index: 50; }
+    .nbtn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; color: #6b7280; cursor: pointer; }
+    .nbtn.active { color: #065f46; }
+    .nbtn span:first-child { font-size: 20px; }
+    .msg { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; display: none; z-index: 100; }
+    @media print { body * { visibility: hidden; } #slipBox, #slipBox * { visibility: visible; } #slipBox { position: fixed; left: 0; top: 0; width: 100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Tina Fashion</h1>
+      <p>টঙ্গী, গাজীপুর • 01875279192</p>
+    </div>
+    <button class="hdr-btn" onclick="goTab('courier')">কুরিয়ার (1234)</button>
+  </header>
+  <div id="msg" class="msg"></div>
+  <div class="wrap">
+    <div id="p-shop" class="page active">
+      <div class="grid">
+        <div class="card"><div class="thumb">👔</div><div class="tag">শার্ট</div><div class="title">কটন ফরমাল শার্ট</div><div class="price">৳ 950</div><div class="sizes"><button type="button" class="sz" onclick="pickSz(this)">S</button><button type="button" class="sz" onclick="pickSz(this)">M</button><button type="button" class="sz on" onclick="pickSz(this)">L</button><button type="button" class="sz" onclick="pickSz(this)">XL</button><button type="button" class="sz" onclick="pickSz(this)">XXL</button></div><button class="btn" onclick="ordItem(this, 'কটন ফরমাল শার্ট', 950)">অর্ডার করুন</button></div>
+        <div class="card"><div class="thumb">👖</div><div class="tag">প্যান্ট</div><div class="title">ডেনিম জিন্স প্যান্ট</div><div class="price">৳ 1150</div><div class="sizes"><button type="button" class="sz" onclick="pickSz(this)">S</button><button type="button" class="sz" onclick="pickSz(this)">M</button><button type="button" class="sz on" onclick="pickSz(this)">L</button><button type="button" class="sz" onclick="pickSz(this)">XL</button><button type="button" class="sz" onclick="pickSz(this)">XXL</button></div><button class="btn" onclick="ordItem(this, 'ডেনিম জিন্স প্যান্ট', 1150)">অর্ডার করুন</button></div>
+        <div class="card"><div class="thumb">👕</div><div class="tag">টি-শার্ট</div><div class="title">পোলো টি-শার্ট</div><div class="price">৳ 550</div><div class="sizes"><button type="button" class="sz" onclick="pickSz(this)">S</button><button type="button" class="sz" onclick="pickSz(this)">M</button><button type="button" class="sz on" onclick="pickSz(this)">L</button><button type="button" class="sz" onclick="pickSz(this)">XL</button><button type="button" class="sz" onclick="pickSz(this)">XXL</button></div><button class="btn" onclick="ordItem(this, 'পোলো টি-শার্ট', 550)">অর্ডার করুন</button></div>
+        <div class="card"><div class="thumb">🧥</div><div class="tag">জেন্টস</div><div class="title">এক্সক্লুসিভ পাঞ্জাবি</div><div class="price">৳ 1450</div><div class="sizes"><button type="button" class="sz" onclick="pickSz(this)">S</button><button type="button" class="sz" onclick="pickSz(this)">M</button><button type="button" class="sz on" onclick="pickSz(this)">L</button><button type="button" class="sz" onclick="pickSz(this)">XL</button><button type="button" class="sz" onclick="pickSz(this)">XXL</button></div><button class="btn" onclick="ordItem(this, 'এক্সক্লুসিভ পাঞ্জাবি', 1450)">অর্ডার করুন</button></div>
+        <div class="card"><div class="thumb">👗</div><div class="tag">লেডিস</div><div class="title">ডিজাইনার থ্রি-পিস</div><div class="price">৳ 1650</div><div class="sizes"><button type="button" class="sz" onclick="pickSz(this)">S</button><button type="button" class="sz" onclick="pickSz(this)">M</button><button type="button" class="sz on" onclick="pickSz(this)">L</button><button type="button" class="sz" onclick="pickSz(this)">XL</button><button type="button" class="sz" onclick="pickSz(this)">XXL</button></div><button class="btn" onclick="ordItem(this, 'ডিজাইনার থ্রি-পিস', 1650)">অর্ডার করুন</button></div>
+        <div class="card"><div class="thumb">👚</div><div class="tag">লেডিস</div><div class="title">স্টাইলিশ কুর্তি</div><div class="price">৳ 890</div><div class="sizes"><button type="button" class="sz" onclick="pickSz(this)">S</button><button type="button" class="sz" onclick="pickSz(this)">M</button><button type="button" class="sz on" onclick="pickSz(this)">L</button><button type="button" class="sz" onclick="pickSz(this)">XL</button><button type="button" class="sz" onclick="pickSz(this)">XXL</button></div><button class="btn" onclick="ordItem(this, 'স্টাইলিশ কুর্তি', 890)">অর্ডার করুন</button></div>
+      </div>
+    </div>
+    <div id="p-order" class="page">
+      <div class="box">
+        <h2>ডাইরেক্ট কুরিয়ার অর্ডার</h2>
+        <div class="field"><label>পোশাক</label><select id="fProd" onchange="calc()"><option value="950" data-name="কটন ফরমাল শার্ট">কটন ফরমাল শার্ট - ৳950</option><option value="1150" data-name="ডেনিম জিন্স প্যান্ট">ডেনিম জিন্স প্যান্ট - ৳1150</option><option value="550" data-name="পোলো টি-শার্ট">পোলো টি-শার্ট - ৳550</option><option value="1450" data-name="এক্সক্লুসিভ পাঞ্জাবি">এক্সক্লুসিভ পাঞ্জাবি - ৳1450</option><option value="1650" data-name="ডিজাইনার থ্রি-পিস">ডিজাইনার থ্রি-পিস - ৳1650</option><option value="890" data-name="স্টাইলিশ কুর্তি">স্টাইলিশ কুর্তি - ৳890</option></select></div>
+        <div class="two"><div class="field"><label>সাইজ</label><select id="fSize"><option>S</option><option>M</option><option selected>L</option><option>XL</option><option>XXL</option></select></div><div class="field"><label>পরিমাণ</label><input type="number" id="fQty" value="1" min="1" onchange="calc()" onkeyup="calc()"></div></div>
+        <div class="two"><div class="field"><label>ক্রেতার নাম</label><input type="text" id="fName" placeholder="নাম লিখুন"></div><div class="field"><label>মোবাইল নম্বর</label><input type="tel" id="fPhone" placeholder="01XXXXXXXXX"></div></div>
+        <div class="two"><div class="field"><label>এলাকা</label><select id="fZone" onchange="calc()"><option value="60">টঙ্গী ও গাজীপুর (৳60)</option><option value="60">ঢাকা সিটি (৳60)</option><option value="100">ঢাকা সাব-আরবান (৳100)</option><option value="120" selected>সারা বাংলাদেশ (৳120)</option></select></div><div class="field"><label>কুরিয়ার</label><select id="fCourier"><option>Steadfast</option><option>Pathao</option><option>RedX</option><option>Sundarban</option></select></div></div>
+        <div class="field"><label>সম্পূর্ণ ঠিকানা</label><textarea id="fAddr" rows="2" placeholder="বাসা/গ্রাম, থানা, জেলা"></textarea></div>
+        <div class="field"><label>অগ্রিম জমা (৳)</label><input type="number" id="fAdv" value="0" min="0" onchange="calc()" onkeyup="calc()"></div>
+        <div class="summary"><div class="sum-line"><span>পণ্য:</span><strong id="sProd">৳ 950</strong></div><div class="sum-line"><span>ডেলিভারি:</span><strong id="sDel">৳ 120</strong></div><div class="sum-line"><span>অগ্রিম:</span><strong id="sAdv">- ৳ 0</strong></div><div class="sum-cod"><span>COD:</span><span id="sCod">৳ 1070</span></div></div>
+        <button class="btn" onclick="makeOrder()">অর্ডার কনফার্ম করুন</button>
+        <div id="slipBox" class="slip">
+          <div style="display:flex; justify-content:space-between; border-bottom:2px solid #000; padding-bottom:6px;"><div><strong style="font-size:16px;">TINA FASHION</strong><br><small>টঙ্গী, গাজীপুর • 01875279192</small></div><div style="text-align:right;"><strong id="slId">TF-101</strong><br><small id="slCur">Steadfast</small></div></div>
+          <div style="margin-top:8px; font-size:13px; line-height:1.5;">প্রাপক: <strong id="slName">-</strong> (<strong id="slPhone">-</strong>)<br>ঠিকানা: <span id="slAddr">-</span><br>পোশাক: <strong id="slItem">-</strong> | সাইজ: <strong id="slSz">L</strong> × <strong id="slQty">1</strong></div>
+          <div class="cod-box" id="slCod">COD: ৳ 1070</div>
+          <div class="two" style="margin-top:10px;"><button class="small-btn g" onclick="window.print()">প্রিন্ট</button><button class="small-btn" onclick="copySlip()">কপি</button></div>
+        </div>
+      </div>
+    </div>
+    <div id="p-courier" class="page">
+      <div id="pinBox" class="box" style="text-align:center;">
+        <h2>কুরিয়ার প্যানেল</h2>
+        <p style="font-size:13px; color:#6b7280; margin-bottom:10px;">পিন দিন: <b>1234</b></p>
+        <input type="password" id="pinVal" maxlength="4" placeholder="1234" style="max-width:150px; padding:10px; text-align:center; font-size:18px; border:1px solid #d1d5db; border-radius:10px; margin-bottom:10px;"><br>
+        <button class="btn" style="max-width:150px;" onclick="openPanel()">আনলক</button>
+      </div>
+      <div id="panelBody" style="display:none;">
+        <div class="box" style="display:flex; justify-content:space-between; align-items:center;"><strong>অর্ডার (<span id="oCount">0</span>)</strong><div><button class="small-btn g" onclick="dlCsv()">CSV</button><button class="small-btn" onclick="closePanel()">লক</button></div></div>
+        <div id="oList"><div class="box" style="text-align:center; color:#6b7280;">কোনো অর্ডার নেই।</div></div>
+      </div>
+    </div>
+    <div id="p-guide" class="page">
+      <div class="box"><h2>হোম স্ক্রিনে সেট করার নিয়ম</h2><p style="font-size:14px; line-height:1.6;">Chrome-এ লিংক খুলে ওপরের ৩টি ডট (⋮) চেপে <b>Add to Home screen</b> চাপুন।</p></div>
+      <div class="box"><h2>Tina Fashion</h2><p style="font-size:14px; line-height:1.6;">টঙ্গী, গাজীপুর • 01875279192<br>munnataijulislam0@gmail.com</p></div>
+    </div>
+  </div>
+  <nav class="bnav">
+    <button class="nbtn active" onclick="goTab('shop', this)"><span>🏪</span><span>দোকান</span></button>
+    <button class="nbtn" onclick="goTab('order', this)"><span>🛍️</span><span>অর্ডার</span></button>
+    <button class="nbtn" onclick="goTab('courier', this)"><span>🚚</span><span>কুরিয়ার</span></button>
+    <button class="nbtn" onclick="goTab('guide', this)"><span>📲</span><span>গাইড</span></button>
+  </nav>
+  <script>
+    var listOrders = [], lastText = "";
+    function showMsg(t) { var m = document.getElementById("msg"); m.innerHTML = t; m.style.display = "block"; setTimeout(function(){ m.style.display = "none"; }, 2200); }
+    function goTab(name, el) {
+      var pages = document.querySelectorAll(".page"); for (var i = 0; i < pages.length; i++) pages[i].classList.remove("active");
+      document.getElementById("p-" + name).classList.add("active");
+      var btns = document.querySelectorAll(".nbtn"); for (var j = 0; j < btns.length; j++) btns[j].classList.remove("active");
+      if (el) el.classList.add("active"); else if (name === "courier") btns[2].classList.add("active");
+    }
+    function pickSz(btn) { var all = btn.parentNode.querySelectorAll(".sz"); for (var i = 0; i < all.length; i++) all[i].classList.remove("on"); btn.classList.add("on"); }
+    function ordItem(btn, name, price) {
+      var activeSz = btn.parentNode.querySelector(".sz.on"), sz = activeSz ? activeSz.innerHTML : "L", sel = document.getElementById("fProd");
+      for (var i = 0; i < sel.options.length; i++) { if (Number(sel.options[i].value) === price) { sel.selectedIndex = i; break; } }
+      document.getElementById("fSize").value = sz; calc(); goTab("order", document.querySelectorAll(".nbtn")[1]); showMsg(name + " (" + sz + ")");
+    }
+    function calc() {
+      var p = Number(document.getElementById("fProd").value) || 0, q = Math.max(1, Number(document.getElementById("fQty").value) || 1);
+      var d = Number(document.getElementById("fZone").value) || 0, a = Math.max(0, Number(document.getElementById("fAdv").value) || 0);
+      var sub = p * q, cod = Math.max(0, sub + d - a);
+      document.getElementById("sProd").innerHTML = "৳ " + sub; document.getElementById("sDel").innerHTML = "৳ " + d;
+      document.getElementById("sAdv").innerHTML = "- ৳ " + a; document.getElementById("sCod").innerHTML = "৳ " + cod;
+      return { cod: cod };
+    }
+    function makeOrder() {
+      var name = document.getElementById("fName").value.trim(), phone = document.getElementById("fPhone").value.trim(), addr = document.getElementById("fAddr").value.trim();
+      if (!name || !phone || !addr) { showMsg("নাম, মোবাইল ও ঠিকানা দিন"); return; }
+      var sel = document.getElementById("fProd"), itemName = sel.options[sel.selectedIndex].getAttribute("data-name");
+      var sz = document.getElementById("fSize").value, q = Math.max(1, Number(document.getElementById("fQty").value) || 1), cur = document.getElementById("fCourier").value;
+      var c = calc(), oid = "TF-" + (101 + listOrders.length);
+      listOrders.unshift({ id: oid, name: name, phone: phone, addr: addr, item: itemName, sz: sz, q: q, cur: cur, cod: c.cod, st: "Pending" });
+      document.getElementById("slId").innerHTML = oid; document.getElementById("slCur").innerHTML = cur; document.getElementById("slName").innerHTML = name;
+      document.getElementById("slPhone").innerHTML = phone; document.getElementById("slAddr").innerHTML = addr; document.getElementById("slItem").innerHTML = itemName;
+      document.getElementById("slSz").innerHTML = sz; document.getElementById("slQty").innerHTML = q; document.getElementById("slCod").innerHTML = "COD: ৳ " + c.cod;
+      document.getElementById("slipBox").classList.add("show");
+      lastText = oid + " | " + name + " | " + phone + " | " + addr + " | " + itemName + " (" + sz + "x" + q + ") | COD: " + c.cod + " | " + cur;
+      renderCourier(); showMsg("অর্ডার তৈরি হয়েছে: " + oid);
+    }
+    function copySlip() { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastText); showMsg("কপি হয়েছে"); }
+    function openPanel() { if (document.getElementById("pinVal").value.trim() === "1234") { document.getElementById("pinBox").style.display = "none"; document.getElementById("panelBody").style.display = "block"; renderCourier(); } else showMsg("পিন 1234 দিন"); }
+    function closePanel() { document.getElementById("pinVal").value = ""; document.getElementById("pinBox").style.display = "block"; document.getElementById("panelBody").style.display = "none"; }
+    function renderCourier() {
+      document.getElementById("oCount").innerHTML = listOrders.length;
+      if (!listOrders.length) { document.getElementById("oList").innerHTML = '<div class="box" style="text-align:center; color:#6b7280;">কোনো অর্ডার নেই।</div>'; return; }
+      var h = "";
+      for (var i = 0; i < listOrders.length; i++) {
+        var o = listOrders[i];
+        h += '<div class="order-card"><div style="display:flex; justify-content:space-between; margin-bottom:4px;"><strong style="color:#065f46;">' + o.id + ' • ' + o.name + '</strong><span class="badge-c">' + o.cur + '</span></div><div style="font-size:13px; line-height:1.45; margin-bottom:8px;">' + o.phone + ' | ' + o.addr + '<br>' + o.item + ' (<b>' + o.sz + '</b> × ' + o.q + ') • COD: <b>৳' + o.cod + '</b> • <b>' + o.st + '</b></div><button class="small-btn g" onclick="chgSt(' + i + ')">স্ট্যাটাস বদলান</button></div>';
+      }
+      document.getElementById("oList").innerHTML = h;
+    }
+    function chgSt(idx) { var flow = ["Pending", "Packed", "Courier", "Delivered"]; listOrders[idx].st = flow[(flow.indexOf(listOrders[idx].st) + 1) % flow.length]; renderCourier(); }
+    function dlCsv() {
+      if (!listOrders.length) { showMsg("অর্ডার নেই"); return; }
+      var rows = ["OrderID,Name,Phone,Address,Item,Size,Qty,Courier,COD,Status"];
+      for (var i = 0; i < listOrders.length; i++) { var o = listOrders[i]; rows.push([o.id, o.name, o.phone, '"' + o.addr + '"', '"' + o.item + '"', o.sz, o.q, o.cur, o.cod, o.st].join(",")); }
+      var blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" }), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "Tina_Fashion_Courier.csv"; a.click();
+    }
+    calc();
+  </script>
+</body>
+</html>
